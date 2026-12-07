@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EDUCKART - your school essentials store">
+  <title>EDUCKART | School Supplies</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="function.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="EDUCKART Home">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span class="brand-name">EDUC<span>KART</span>
+        <small>Your School Essentials Store</small>
+      </span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="nav-button" href="#home">Home</a>
+      <a class="nav-button" href="#categories">Categories</a>
+      <a class="nav-button" href="#products">Products</a>
+      <a class="nav-button" href="#about">About Us</a>
+    </nav>
+    <button class="cart-toggle" id="cartToggle" type="button" aria-label="Shopping cart" aria-expanded="false" aria-controls="cartPanel">
+      <svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1 4 4v4"/>
+      </svg>
+      <span>Cart</span>
+      <span id="cartCount" class="cart-badge" aria-live="polite">0</span>
+    </button>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">WELCOME TO EDUCKART</p>
+        <h1 id="hero-title">Everything you need for a <em>better school day.</em></h1>
+        <p class="hero-description">Discover quality and affordable school supplies in one convenient place. Get ready, stay organized, and make every school day count.</p>
+        <a class="primary" href="#products">Explore Products &rarr;</a>
+        <p class="trust">&#10003; 97 school essentials <span>&#10003; Student-friendly prices</span></p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-card">
+          <span>&#9988;</span>
+          <b>Ready, set, study!</b>
+          <small>Everything starts here.</small>
+        </div>
+        <i>&#128218;</i>
+        <i>&#9998;&#65039;</i>
+        <i>&#128726;</i>
+      </div>
+    </section>
+    <section class="benefits" aria-label="Store benefits">
+      <article>
+        <span class="benefit-icon" aria-hidden="true">&#128662;</span>
+        <span><b>School essentials</b><small>All in one place</small></span>
+      </article>
+      <article>
+        <span class="benefit-icon peso-icon" aria-hidden="true">&#8369;</span>
+        <span><b>Affordable prices</b><small>Student-friendly finds</small></span>
+      </article>
+      <article>
+        <span class="benefit-icon" aria-hidden="true">&#128749;&#65039;</span>
+        <span><b>Easy shopping</b><small>Simple checkout</small></span>
+      </article>
+    </section>
+    <section class="section" id="categories" aria-labelledby="categories-title">
+      <p class="eyebrow">FIND WHAT YOU NEED</p>
+      <h2 id="categories-title">Shop by category</h2>
+      <p class="muted">Browse our school essentials by category.</p>
+      <div class="chips" id="categoryFilters" role="tablist" aria-label="Product categories">
+        <button class="chip active" data-category="All" type="button" role="tab" aria-selected="true">All Products</button>
+        <button class="chip" data-category="Notebooks & Paper" type="button" role="tab" aria-selected="false">Notebooks &amp; Paper</button>
+        <button class="chip" data-category="Writing Materials" type="button" role="tab" aria-selected="false">Writing Materials</button>
+        <button class="chip" data-category="Bags & Storage" type="button" role="tab" aria-selected="false">Bags &amp; Storage</button>
+        <button class="chip" data-category="Art Materials" type="button" role="tab" aria-selected="false">Art Materials</button>
+        <button class="chip" data-category="Mathematical Tools" type="button" role="tab" aria-selected="false">Mathematical Tools</button>
+        <button class="chip" data-category="Accessories" type="button" role="tab" aria-selected="false">Accessories</button>
+        <button class="chip" data-category="Technology" type="button" role="tab" aria-selected="false">Technology</button>
+      </div>
+    </section>
+    <section class="section products-section" id="products" aria-labelledby="products-title">
+      <div class="heading-row">
+        <div>
+          <p class="eyebrow">THE EDUCKART COLLECTION</p>
+          <h2 id="products-title">School supplies you'll love</h2>
+          <p class="muted">Find the right tools for your next school day.</p>
+        </div>
+        <div class="tools">
+          <div class="search-wrapper">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input id="searchInput" type="search" placeholder="Search school supplies..." aria-label="Search products" autocomplete="off" aria-controls="searchSuggestions" aria-expanded="false">
+            <div id="searchSuggestions" class="search-suggestions" hidden role="listbox" aria-label="Search suggestions"></div>
+          </div>
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="name-asc">Name: A to Z</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-row">
+        <span id="resultCount">Showing 97 of 97 products</span>
+        <button id="clearFilters" class="link-button" type="button">Clear filters</button>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite" role="list"></div>
+      <p id="noResults" class="empty" hidden>No products found. Try another search or category.</p>
+    </section>
+    <div id="cartDrawer" class="cart-drawer" hidden>
+      <div class="drawer-backdrop" aria-hidden="true"></div>
+      <div class="drawer-content" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <button class="modal-close" id="closeCartDrawer" type="button" aria-label="Close cart">&times;</button>
+        <section id="cartPanel" aria-labelledby="cart-title">
+          <p class="eyebrow">YOUR PICKS</p>
+          <h2 id="cart-title">Shopping cart</h2>
+          <p class="muted">Review your items before checkout.</p>
+          <div id="cartItems" class="cart-items" role="list" aria-label="Cart items"></div>
+          <aside class="summary" aria-labelledby="summary-title">
+            <h3 id="summary-title">Order summary</h3>
+            <p>Items <b id="summaryItems">0</b></p>
+            <p>Subtotal <b id="summarySubtotal">&#8369;0.00</b></p>
+            <p>Shipping <b id="summaryShipping">&#8369;0.00</b></p>
+            <hr>
+            <p class="total">Total <b id="summaryTotal">&#8369;0.00</b></p>
+            <small>Shipping is free for orders of &#8369;2,000 or more. Otherwise, &#8369;80 applies.</small>
+            <button id="checkoutButton" class="primary wide" type="button" disabled>Proceed to checkout</button>
+          </aside>
+        </section>
+      </div>
+    </div>
+    <section class="section" id="checkoutSection" hidden aria-labelledby="checkout-title">
+      <p class="eyebrow">ALMOST THERE</p>
+      <h2 id="checkout-title">Checkout</h2>
+      <p class="muted">Enter your details to place your order.</p>
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <label>Full name
+          <input name="fullName" autocomplete="name" required aria-required="true">
+        </label>
+        <label>Email address
+          <input name="email" type="email" autocomplete="email" required aria-required="true">
+        </label>
+        <label>Phone number
+          <input name="phone" type="tel" placeholder="09XXXXXXXXX" autocomplete="tel" required aria-required="true">
+        </label>
+        <label class="wide-field">Delivery address
+          <textarea name="address" rows="3" autocomplete="street-address" required aria-required="true"></textarea>
+        </label>
+        <label>Payment method
+          <select name="payment" required aria-required="true">
+            <option value="">Choose payment method</option>
+            <option>Cash on Delivery</option>
+            <option>GCash</option>
+          </select>
+        </label>
+        <div class="pay-total">
+          Amount to pay
+          <strong id="checkoutTotal">&#8369;0.00</strong>
+        </div>
+        <div class="form-actions wide-field">
+          <button class="secondary" id="backToCart" type="button">Back to cart</button>
+          <button class="primary" type="submit">Place order</button>
+        </div>
+      </form>
+    </section>
+    <section class="section" id="confirmationSection" hidden aria-labelledby="confirmation-title">
+      <div class="confirmation">
+        <div class="success" aria-hidden="true">&#10003;</div>
+        <p class="eyebrow">ORDER RECEIVED</p>
+        <h2 id="confirmation-title">Thank you for shopping at STUDYHUB!</h2>
+        <p>Your order has been placed successfully.</p>
+        <p>Order number <b id="confirmedOrderNumber">&#8212;</b></p>
+        <p>Name <b id="confirmedName">&#8212;</b></p>
+        <p>Payment <b id="confirmedPayment">&#8212;</b></p>
+        <p>Total <b id="confirmedTotal">&#8369;0.00</b></p>
+        <button id="continueShopping" class="primary" type="button">Continue shopping</button>
+      </div>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div>
+        <p class="eyebrow">ABOUT EDUCKART</p>
+        <h2 id="about-title">Your partner in every school journey.</h2>
+      </div>
+      <p>EDUCKART is an online school supplies store created to make finding everyday school essentials simple and convenient. From notebooks and writing materials to technology and uniforms, we're here to help students prepare for every school day.</p>
+    </section>
+  </main>
+  <footer>
+    <b>EDUC<span>KART</span></b>
+    <p>Making every school day easier.</p>
+    <small>&copy; <span id="year"></span> EDUCKART. All rights reserved.</small>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="quickViewModal" class="modal" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="modal-close" type="button" aria-label="Close quick view">&times;</button>
+      <div class="modal-body">
+        <div class="modal-image" id="modalImage"></div>
+        <div class="modal-info">
+          <span class="modal-category" id="modalCategory"></span>
+          <h3 id="modalTitle"></h3>
+          <p class="modal-description" id="modalDescription"></p>
+          <div class="modal-price" id="modalPrice"></div>
+          <div class="modal-actions">
+            <button class="primary modal-add" id="modalAddBtn" type="button">+ Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <section class="modal-related" hidden>
+        <p class="eyebrow">You might also like</p>
+        <div class="related-grid" id="relatedGrid"></div>
+      </section>
+    </div>
+  </dialog>
+  <div id="cartAnimation" class="cart-animation" aria-hidden="true"></div>
+</body>
+</html>
